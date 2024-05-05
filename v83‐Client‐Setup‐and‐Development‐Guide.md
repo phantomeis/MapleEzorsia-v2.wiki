@@ -19,16 +19,13 @@
 ### Core Setup
 This setup guide is for an open source v83 DLL client designed to work with the most developed open source v83 server (currently cosmic)  
 
-This guide assumes you followed the server setup guide for your respective v83 server source up until the point you install the game. Instead of using the provided localhost nor deleting anything from the default installation, download the following:  
+This guide assumes you followed the server setup guide for your respective v83 server source up until the point you install the game.  
+Instead of using the provided localhost nor deleting anything from the default installation, download the following:  
 
-- compiled ezorsia v2 DLL from [releases](https://github.com/444Ro666/MapleEzorsia-v2/releases); follow the [instructions in the readme](https://github.com/444Ro666/MapleEzorsia-v2#default-configini) to install it (source is also released for transparency and development)
-- [default v83 client with admin elevation request removed, and 4G flag enabled](https://mega.nz/file/9uNmHIAZ#zzE7t7T6wQyDbJrHJxgw-AOlmzzwCpLrOKmoUlec_5E) this is the only 2 edits that was made to the binary directly because i could not get it to work from the dll
-  - The 4g flag activates the "large address space aware" (LAA) flag in the PE header. This will allow the client to use up to 4 GB of memory instead of only 2.
-    - if you would rather do the edit yourself for verification purposes will need the client that came with the installation (reinstall if you deleted or just use the provided one here) you will also need the to use the hex editor from cosmic files [here](https://drive.google.com/drive/folders/1hgnb92MGL6xqEp9szEMBh0K9pSJcJ6IT) and make the following edits:
-      - [shown here](https://www.mediafire.com/view/2jdmfszadkzpn49/2023-09-12-100911_1295x227_scrot.png/file#)(only do the first "asInvoker" part, my dll will handle the rest because you can't edit those actual offsets in a packed client).
-        - after you edit the admin part you may have to rename the executable to "MapleStory2" or some other name, i have been getting reports that it won't actually remove elevation if it is named the default name for some reason
-      - and [shown here](https://mega.nz/file/5jdjiTTJ#0WA-FczBGEGyrnVWET49Rh6IvDM4DWuIcyGdl7HkQ2g) Note that for the 4g flag in header the default is "0f", you need to change it to "2f". the address is 0000013E if for some reason you cannot load the instructions
-- for the best experience i recommend 1280x720 along with using the borderless fullscreener provided later. This is the resolution i played and developed it on
+- Download all files from [releases](/releases) into your MapleStory v83 client folder.  
+  - Place the .IMG file in the ´Data´ folder, if you load .IMG files instead of .WZ files. If you don't load .IMG files, don't download/remove the .IMG file again
+  - The ´localhostv83_clean_4GBRAM.exe´ file has "large address space aware" (LAA) flag in the PE header enabled. This will allow the client to use up to 4 GB of memory instead of only 2GB.
+- For the best experience i recommend 1280x720 along with using the borderless fullscreener provided later. This is the resolution i played and developed it on
 - download magpie from https://github.com/Blinue/Magpie    open magpie while game is running, click new profile and select your client window, then go to the created profile and toggle on auto scale when in foreground. make sure that window mode is on in the ezorsia config when doing this.
   - magpie is a borderless fullscreener that interacts with directx to re-draw pixels into hi-resolution to match your display resolution. this way you can match the aspect ratio of your screen without the normal fullscreen stretching, keep the classic maple look playing in 1280x720, and avoid the scaled down UI elements that occur when a higher resolution is selected in ezorsia config  
   
@@ -36,6 +33,12 @@ This guide assumes you followed the server setup guide for your respective v83 s
 (end of core setup)  
 (end of core setup)  
   
+## Edit the LAA and admin rights yourself:
+- if you would rather do the edit yourself for verification purposes will need the client that came with the installation (reinstall if you deleted or just use the provided one here) you will also need the to use the hex editor from cosmic files [here](https://drive.google.com/drive/folders/1hgnb92MGL6xqEp9szEMBh0K9pSJcJ6IT) and make the following edits:
+  - [shown here](https://www.mediafire.com/view/2jdmfszadkzpn49/2023-09-12-100911_1295x227_scrot.png/file#)(only do the first "asInvoker" part, my dll will handle the rest because you can't edit those actual offsets in a packed client).
+        - after you edit the admin part you may have to rename the executable to "MapleStory2" or some other name, i have been getting reports that it won't actually remove elevation if it is named the default name for some reason
+      - and [shown here](https://mega.nz/file/5jdjiTTJ#0WA-FczBGEGyrnVWET49Rh6IvDM4DWuIcyGdl7HkQ2g) Note that for the 4g flag in header the default is "0f", you need to change it to "2f". the address is 0000013E if for some reason you cannot load the instructions
+
 (as of  2023/11/21 you no longer need this, but i'm keeping it around for reference. Ezorsia V2 now uses its own custom WZ/IMG that won't conflict with any server's files) a [modified UI.wz file containing MapleEzorsiaV2 data](https://www.mediafire.com/file/6bimll8wtpbclmx/EzorsiaV2_UI.wz/file) to replace the existing UI.wz(remember to rename it as ui.wz exactly afterwards) 
   - Ezorsia V2 will automatically load the appropriate login frame based on your chosen resolution as well as other Ezorsia V2 wz edits to the appropriate location, no need for complicated wz edits!
   - for the best experience i recommend 1280x720 along with using the borderless fullscreener provided later. This is the resolution i played and developed it on
