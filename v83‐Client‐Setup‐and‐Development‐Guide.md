@@ -16,13 +16,13 @@
 
 <!-- markdown-toc end -->
 
-### Core Setup
+# Core Setup
 This setup guide is for an open source v83 DLL client designed to work with the most developed open source v83 server (currently cosmic)  
 
 This guide assumes you followed the server setup guide for your respective v83 server source up until the point you install the game.  
 Instead of using the provided localhost nor deleting anything from the default installation, download the following:  
 
-- Download all files from [releases](/releases) into your MapleStory v83 client folder.  
+- Download all files from [releases](/phantomeis/releases) into your MapleStory v83 client folder.  
   - Place the .IMG file in the ´Data´ folder, if you load .IMG files instead of .WZ files. If you don't load .IMG files, don't download/remove the .IMG file again
   - The ´localhostv83_clean_4GBRAM.exe´ file has "large address space aware" (LAA) flag in the PE header enabled. This will allow the client to use up to 4 GB of memory instead of only 2GB.
 - For the best experience i recommend 1280x720 along with using the borderless fullscreener provided later. This is the resolution i played and developed it on
@@ -76,16 +76,6 @@ This guide also aims to provide the safest possible setup for the end user so i 
       - even if you "test" the "sourceless, packed, potentially malicious content" you likely won't be able to ensure it's safe unless you're a real security expert (trust me, i've tried). Miners and other malware can often be designed to detect a debug environment or virtualized setting, which many in the private server community are likely skilled enough to implement because verification and anti-cheat measures also do this kind of thing. Miners and other malware can also just long sleep, sometimes randomly, and don't deliver the payload until after a set amount of time, so a brief debug session or execution in a virtualized environment won't find anything.
   - all in all, don't take the risk, don't use "sourceless, packed, potentially malicious content", this release is here for you so you don't have to bend over and take that risk
 
-
-
-### End User Safety (outdated)
-This guide also aims to provide the safest possible setup for the end user so i think we should talk about this now. 
-
-virustotal analysis for hendi's 4g v83 client: [scary virustotal score here](https://www.virustotal.com/gui/file/1198fa57ca5a7c489bae43ec13c69681d9cabe0f96762f3dc0357facf2e7d4df)
-- as you can see 25/71 (more than a third) of AVs detect it, but they are mostly generic/trojan detections which can trigger from modification of binaries as well as lack of official signing (this is still less than the detection ratio of commonly distributed v83 localhosts which range around 40-50/71 detection ratio)
-- hendi has also been very transparent in their release, including releasing the source of the tool used to remove old school themida as well as instructions and methods on how to do so as seen from the initial ragezone release
-- Therefore, i would say it is most likely safe however, i cannot guarantee the safety of cracked software, so it may be smart to consider virtualizating it
-	- There are various OS-level virtualization solutions (or even system level virtualization solutions) you can employ. one such solution is sandboxie https://sandboxie-plus.com/ (i won't name which one i use for personal security reasons but the client setup works like a charm within virtualization)
 
 ### Troubleshooting
 - Help! my client won't run. instead i get a [blank window like here!](https://forum.ragezone.com/attachments/%E6%9C%AA%E5%91%BD%E5%90%8D11-jpg.243190/)
